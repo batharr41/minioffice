@@ -1,19 +1,43 @@
 import { Download, Grid3X3 } from "lucide-react";
 import { useState } from "react";
+import { useSolver } from "./use_solver";
+import { CHARACTERS } from "../utils/data";
 
+const ROW_COUNT = 20
+const COL_COUNT = 6
+const cols = CHARACTERS
 
 export const Sheets = () => {
     const [val, setVal] = useState('')
+    const [idx, setCell] = useState([0, 0])
+    const { solve } = useSolver()
 
     const [data, setData] = useState(
-        Array(20).fill(null).map(() => Array(6).fill(''))
+        Array(ROW_COUNT).fill(null).map(() => Array(COL_COUNT).fill('')) as string[][]
     );
+
+    const [formulas, setFormulas] = useState(
+        Array(ROW_COUNT).fill(null).map(() => Array(COL_COUNT).fill('')) as string[][]
+    );
+
+    const getFormular = () => {
+        return formulas[idx[0]][idx[1]]
+    }
+
+    const updateFormular = (val: string) => {
+        const forms = [...formulas]
+        forms[idx[0]] = [...forms[idx[0]]]
+        forms[idx[0]][idx[1]] = val
+        setFormulas(forms)
+    }
+
 
     const handleChange = (row: number, col: number, value: string) => {
         const newData = [...data];
         newData[row] = [...newData[row]];
         newData[row][col] = value;
         setData(newData);
+        solve({ cells: newData, setCells: setData, formulas })
     };
 
     const exportCSV = () => {
@@ -29,11 +53,8 @@ export const Sheets = () => {
     };
 
     const onCellClicked = (row: number, col: number) => {
-
+        setCell([row, col])
     }
-
-    const cols = ['A', 'B', 'C', 'D', 'E', 'F'];
-
     return (
         <div className="flex flex-col h-full bg-white w-full animate-fade-in">
             <div className="border-b border-slate-200 p-3 flex justify-between items-center bg-white shadow-sm z-10">
@@ -45,7 +66,7 @@ export const Sheets = () => {
                         <h2 className="font-semibold text-slate-700">Untitled Sheet</h2>
                     </div>
                     <input className="outline-1 outline-slate-300 rounded-sm px-2 y-1" placeholder="=formulat(A1:C1)"
-                        defaultValue={val} onBlur={e => setVal(e.target.value)} />
+                        value={getFormular()} onChange={e => updateFormular(e.target.value)} />
                 </div>
                 <button
                     onClick={exportCSV}
@@ -75,16 +96,21 @@ export const Sheets = () => {
                             <div className="w-12 bg-slate-50 border-r border-b border-slate-200 p-2 text-center text-xs text-slate-400 font-mono flex items-center justify-center group-hover:bg-blue-50 group-hover:text-blue-500">
                                 {rIndex + 1}
                             </div>
-                            {row.map((cell, cIndex) => (
-                                <div onClick={() => onCellClicked(rIndex, cIndex)} >
+                            {row.map((cell, cIndex) => {
+
+                                const hasForm = formulas[rIndex][cIndex]
+
+                                return <div onClick={() => onCellClicked(rIndex, cIndex)} >
                                     <input
                                         key={`${rIndex}-${cIndex}`}
                                         value={cell}
                                         onChange={(e) => handleChange(rIndex, cIndex, e.target.value)}
-                                        className="w-32 border-r border-b border-slate-200 p-2 text-sm text-slate-700 focus:outline-none focus:bg-blue-50 focus:border-blue-300 transition-colors"
+                                        className={` w-32 border-r border-b  p-2 text-sm text-slate-700 focus:outline-none focus:bg-blue-50 focus:border-blue-300 transition-colors 
+                                            ${hasForm ? "border-emerald-600" : "border-slate-200"}`}
+
                                     />
                                 </div>
-                            ))}
+                            })}
                         </div>
                     ))}
                 </div>
