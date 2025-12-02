@@ -1,16 +1,15 @@
-import { useAtomValue } from 'jotai'
-import { activeTabAtom } from './utils/state'
+import { useUrlData } from './utils/hooks'
 
 export function Header() {
-    const activeApp = useAtomValue(activeTabAtom)
+    const { page, navItem } = useUrlData()
 
     return (
         <div className="h-12 bg-white border-b border-slate-200 flex items-center justify-between px-6 shrink-0 print:hidden z-10">
             <div className="flex items-center gap-2 text-sm text-slate-500">
                 <span className="font-semibold text-slate-700 capitalize">
-                    {activeApp}
+                    {navItem?.label}
                 </span>
-                {activeApp !== 'home' && (
+                {page !== 'home' && (
                     <>
                         <span>/</span>
                         <span className="text-slate-400">Untitled Project</span>

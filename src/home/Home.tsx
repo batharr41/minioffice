@@ -1,0 +1,66 @@
+import { FileText, Grid3X3, ImageIcon, MoreVertical } from "lucide-react";
+import { Link } from "wouter";
+
+export const Home = () => {
+
+    const apps = [
+        { href: '/docs', title: 'DocuWrite', desc: 'Create documents & reports', icon: FileText, color: 'bg-blue-500' },
+        { href: '/sheets', title: 'GridSheet', desc: 'Manage data & spreadsheets', icon: Grid3X3, color: 'bg-emerald-500' },
+        { href: '/pics', title: 'PixelStudio', desc: 'Edit photos & apply filters', icon: ImageIcon, color: 'bg-purple-500' },
+    ];
+
+    return (
+        <div className="h-full overflow-auto p-8 md:p-12 max-w-6xl mx-auto w-full animate-fade-in">
+            <header className="mb-12">
+                <h1 className="text-4xl font-bold text-slate-800 mb-2">Welcome back, Creator.</h1>
+                <p className="text-slate-500">Select an application to start working.</p>
+            </header>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {apps.map((app) => (
+                    <Link key={app.href} href={app.href}  >
+                        <div className="group relative bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden" >
+                            <div className={`absolute top-0 right-0 w-24 h-24 -mr-8 -mt-8 rounded-full opacity-10 group-hover:scale-150 transition-transform duration-500 ${app.color}`}></div>
+
+                            <div className={`w-14 h-14 rounded-xl ${app.color} flex items-center justify-center text-white shadow-lg mb-6 group-hover:scale-110 transition-transform`}>
+                                <app.icon size={28} />
+                            </div>
+
+                            <h3 className="text-xl font-bold text-slate-800 mb-2">{app.title}</h3>
+                            <p className="text-slate-500 text-sm">{app.desc}</p>
+
+                            <div className="mt-6 flex items-center text-sm font-medium text-slate-400 group-hover:text-blue-600 transition-colors">
+                                Launch App →
+                            </div>
+                        </div>
+                    </Link>
+                ))}
+            </div>
+
+            <div className="mt-12 bg-slate-50 rounded-2xl p-8 border border-slate-100">
+                <div className="flex items-center justify-between mb-6">
+                    <h3 className="text-lg font-semibold text-slate-700">Recent Activity</h3>
+                    <button className="text-sm text-blue-600 hover:underline">View All</button>
+                </div>
+                <div className="space-y-4">
+                    {[1, 2, 3].map((i) => (
+                        <div key={i} className="flex items-center justify-between p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow cursor-pointer">
+                            <div className="flex items-center gap-4">
+                                <div className="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center text-blue-500">
+                                    <FileText size={20} />
+                                </div>
+                                <div>
+                                    <h4 className="font-medium text-slate-800">Project_Proposal_v{i}.pdf</h4>
+                                    <p className="text-xs text-slate-400">Edited {i * 2} hours ago</p>
+                                </div>
+                            </div>
+                            <div className="text-slate-400">
+                                <MoreVertical size={20} />
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </div>
+    );
+};

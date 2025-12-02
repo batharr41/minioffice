@@ -1,15 +1,20 @@
-import { useState } from 'react'
 import { Sidebar } from './Sidebar'
 import { Header } from './Header'
+import { Route, Switch } from 'wouter'
+import { Home } from './home/Home'
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
     <div className="flex h-screen w-full bg-slate-100 font-sans text-slate-900 overflow-hidden selection:bg-blue-200 selection:text-blue-900">
       <Sidebar />
-      <main className="flex-1 relative flex flex-col h-full overflow-hidden">
+      <main className="flex-1 relative flex flex-col h-screen overflow-hidden ">
         <Header />
+        <div className="flex-1 min-h-0  overflow-hidden relative">
+          <Switch >
+            <Route path={"/"} component={Home} />
+          </Switch>
+        </div>
       </main>
     </div>
   )
