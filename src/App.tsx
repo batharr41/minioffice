@@ -2,6 +2,7 @@ import { Sidebar } from './Sidebar'
 import { Header } from './Header'
 import { Route, Switch } from 'wouter'
 import { Home } from './home/Home'
+import { Docs } from './docs/Docs'
 
 function App() {
 
@@ -13,6 +14,7 @@ function App() {
         <div className="flex-1 min-h-0  overflow-hidden relative">
           <Switch >
             <Route path={"/"} component={Home} />
+            <Route path={"/docs"} component={Docs} />
           </Switch>
         </div>
       </main>
