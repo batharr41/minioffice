@@ -16,3 +16,46 @@ body{
   margin:0px;
   padding:0px;
 }
+
+@media print {
+  body * {
+      visibility: hidden;
+  }
+  .print\\:hidden {
+      display: none !important;
+  }
+  
+  .bg-slate-50, .bg-slate-100, .bg-slate-100\/50 {
+      background: white !important;
+  }
+
+  .prose {
+      max-width: 100% !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+  }
+  
+  /* Target the editor specifically */
+  [contenteditable], [contenteditable] * {
+      visibility: visible;
+  }
+  
+  [contenteditable] {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      margin: 0;
+      padding: 2cm !important; /* Standard print padding */
+  }
+}
+
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fade-in 0.3s ease-out forwards;
+}
