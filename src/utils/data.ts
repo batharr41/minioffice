@@ -8,3 +8,4 @@ export const charToNum = (chr: string) => {
     chr = chr.toUpperCase()
     return CHARACTERS.findIndex(c => c === chr)
 }
+

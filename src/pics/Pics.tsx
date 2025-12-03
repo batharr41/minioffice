@@ -1,8 +1,11 @@
 import { Download, ImageIcon, Monitor, Plus, X } from "lucide-react";
 import { useRef, useState } from "react";
+import { useRecentFiles } from "../utils/hooks";
+import { useAtom } from "jotai";
+import { imageDataAtom } from "../utils/state";
 
 export const Pics = () => {
-    const [image, setImage] = useState(null as null | string);
+    const [image, setImage] = useAtom(imageDataAtom)
     const [filters, setFilters] = useState({
         brightness: 100,
         contrast: 100,
@@ -11,12 +14,17 @@ export const Pics = () => {
         sepia: 0
     } as Record<string, number>);
     const canvasRef = useRef<HTMLCanvasElement>(null);
+    const { addRecent } = useRecentFiles()
 
     const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files![0];
         if (file) {
             const reader = new FileReader();
-            reader.onload = (event) => setImage(event.target!.result as string);
+            reader.onload = (event) => {
+                const dataUrl = event.target!.result as string
+                addRecent({ name: file.name, data: dataUrl, type: "pics", date: Date.now() })
+                setImage(dataUrl);
+            }
             reader.readAsDataURL(file);
         }
     };
@@ -100,7 +108,7 @@ export const Pics = () => {
                                 <Download size={18} /> Save Image
                             </button>
                             <button
-                                onClick={() => setImage(null)}
+                                onClick={() => setImage("")}
                                 className="w-full py-3 bg-slate-700 hover:bg-slate-600 rounded-lg font-medium transition-all flex justify-center items-center gap-2 text-slate-300"
                             >
                                 <X size={18} /> Close File

@@ -1,7 +1,15 @@
-import { FileText, Grid3X3, ImageIcon, MoreVertical } from "lucide-react";
-import { Link } from "wouter";
+import { FileText, FolderOpen, Grid3X3, ImageIcon, MoreVertical } from "lucide-react";
+import { Link, useLocation } from "wouter";
+import { navItems, useRecentFiles } from "../utils/hooks";
+import { useSetAtom } from "jotai";
+import { docsDataAtom, imageDataAtom, sheetsDataAtom } from "../utils/state";
 
 export const Home = () => {
+    const { recents, clearAll } = useRecentFiles()
+    const setImage = useSetAtom(imageDataAtom)
+    const setDocs = useSetAtom(docsDataAtom)
+    const setSheets = useSetAtom(sheetsDataAtom)
+    const [, setLoc] = useLocation()
 
     const apps = [
         { href: '/docs', title: 'DocuWrite', desc: 'Create documents & reports', icon: FileText, color: 'bg-blue-500' },
@@ -39,26 +47,60 @@ export const Home = () => {
 
             <div className="mt-12 bg-slate-50 rounded-2xl p-8 border border-slate-100">
                 <div className="flex items-center justify-between mb-6">
-                    <h3 className="text-lg font-semibold text-slate-700">Recent Activity</h3>
-                    <button className="text-sm text-blue-600 hover:underline">View All</button>
+                    <h3 className="text-lg font-semibold text-slate-700">
+                        Recent Activity
+                    </h3>
+                    <button className="text-sm text-blue-600 hover:underline cursor-pointer"
+                        onClick={clearAll}>
+                        Clear All
+                    </button>
                 </div>
                 <div className="space-y-4">
-                    {[1, 2, 3].map((i) => (
-                        <div key={i} className="flex items-center justify-between p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow cursor-pointer">
-                            <div className="flex items-center gap-4">
-                                <div className="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center text-blue-500">
-                                    <FileText size={20} />
-                                </div>
-                                <div>
-                                    <h4 className="font-medium text-slate-800">Project_Proposal_v{i}.pdf</h4>
-                                    <p className="text-xs text-slate-400">Edited {i * 2} hours ago</p>
-                                </div>
-                            </div>
-                            <div className="text-slate-400">
-                                <MoreVertical size={20} />
-                            </div>
+                    {recents.length == 0 && (
+                        <div className="flex flex-col items-center justify-center py-12 text-slate-500">
+                            <FolderOpen className="h-12 w-12 mb-3" />
+                            <p className="text-lg font-medium">No recent files</p>
+                            <p className="text-sm text-slate-400 mt-1">
+                                Your recent items will appear here.
+                            </p>
                         </div>
-                    ))}
+                    )}
+                    {recents.map((r, i) => {
+                        const name = r.name
+                        const navItem = navItems.find(f => f.id === r.type)
+                        const Icon = navItem?.icon || FileText
+
+                        const onRecentClick = () => {
+                            if (navItem?.id === "pics") {
+                                setImage(r.data)
+                            }
+                            if (navItem?.id === "docs") {
+                                setDocs(r.data)
+                            }
+                            if (navItem?.id === "sheets") {
+                                setSheets(r.data)
+                            }
+                            if (navItem) setLoc(navItem.href)
+                        }
+
+                        return (
+                            <div key={i} className="flex items-center justify-between p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow cursor-pointer"
+                                onClick={onRecentClick}>
+                                <div className="flex items-center gap-4">
+                                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center text-white ${navItem?.color}`}>
+                                        <Icon size={20} />
+                                    </div>
+                                    <div>
+                                        <h4 className="font-medium text-slate-800">{name}</h4>
+                                        <p className="text-xs text-slate-400">Edited {i * 2} hours ago</p>
+                                    </div>
+                                </div>
+                                <div className="text-slate-400">
+                                    <MoreVertical size={20} />
+                                </div>
+                            </div>
+                        )
+                    })}
                 </div>
             </div>
         </div>

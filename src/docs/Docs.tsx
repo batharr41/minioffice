@@ -1,9 +1,13 @@
 import { AlignCenter, AlignLeft, AlignRight, Bold, Italic, Save, Underline } from "lucide-react";
-import { useRef, useState } from "react";
+import { useRef } from "react";
+import { useRecentFiles } from "../utils/hooks";
+import { useAtom } from "jotai";
+import { docsDataAtom } from "../utils/state";
 
 export const Docs = () => {
-    const [content, setContent] = useState("Project Alpha<br />Start typing your document here...</p>");
+    const [content, setContent] = useAtom(docsDataAtom);
     const editorRef = useRef<HTMLDivElement>(null);
+    const { addRecent } = useRecentFiles()
 
     const handleCommand = (command: any, value = undefined) => {
         if (command == "<h1>") {
@@ -72,6 +76,7 @@ export const Docs = () => {
     };
 
     const handlePrint = () => {
+        addRecent({ name: `Document on:`, data: content, type: "docs", date: Date.now() })
         window.print();
     };
 

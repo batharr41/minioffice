@@ -2,25 +2,32 @@ import { Download, Grid3X3 } from "lucide-react";
 import { useState } from "react";
 import { useSolver } from "./use_solver";
 import { CHARACTERS } from "../utils/data";
+import { useRecentFiles } from "../utils/hooks";
+import { COL_COUNT, sheetsDataAtom } from "../utils/state";
+import { useAtom } from "jotai";
 
-const ROW_COUNT = 20
-const COL_COUNT = 6
-const cols = CHARACTERS
+const cols = CHARACTERS.slice(0, COL_COUNT)
 
 export const Sheets = () => {
     const [idx, setCell] = useState([0, 0])
     const { solve } = useSolver()
+    const { addRecent } = useRecentFiles()
 
-    const [data, setData] = useState(
-        Array(ROW_COUNT).fill(null).map(() => Array(COL_COUNT).fill('')) as string[][]
-    );
+    const [sheetData, setSheetData] = useAtom(sheetsDataAtom);
 
-    const [formulas, setFormulas] = useState(
-        Array(ROW_COUNT).fill(null).map(() => Array(COL_COUNT).fill('')) as string[][]
-    );
+    const cells = sheetData.cells
+    const setCells = (cells: typeof sheetData.cells) => {
+        setSheetData({ ...sheetData, cells })
+    }
+
+    const formulas = sheetData.formulas
+    const setFormulas = (formulas: typeof sheetData.formulas) => {
+        setSheetData({ ...sheetData, formulas })
+    }
 
     const getFormular = () => {
-        return formulas[idx[0]][idx[1]]
+        console.log('seda', formulas[0])
+        return formulas[idx[0]][idx[1]] || ''
     }
 
     const updateFormular = (val: string) => {
@@ -28,21 +35,25 @@ export const Sheets = () => {
         forms[idx[0]] = [...forms[idx[0]]]
         forms[idx[0]][idx[1]] = val
         setFormulas(forms)
-        solve({ cells: data, setCells: setData, formulas: forms })
+        console.log("update", val, forms)
+    }
+
+    const runSolver = () => {
+        solve({ cells, setCells, formulas })
     }
 
 
     const handleChange = (row: number, col: number, value: string) => {
-        const newData = [...data];
+        const newData = [...cells];
         newData[row] = [...newData[row]];
         newData[row][col] = value;
-        setData(newData);
-        solve({ cells: newData, setCells: setData, formulas })
+        setCells(newData);
+        solve({ cells: newData, setCells: setCells, formulas })
     };
 
     const exportCSV = () => {
         const csvContent = "data:text/csv;charset=utf-8,"
-            + data.map(e => e.join(",")).join("\n");
+            + cells.map(e => e.join(",")).join("\n");
         const encodedUri = encodeURI(csvContent);
         const link = document.createElement("a");
         link.setAttribute("href", encodedUri);
@@ -50,6 +61,7 @@ export const Sheets = () => {
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
+        addRecent({ name: `Sheet On:`, data: sheetData, type: "sheets", date: Date.now() })
     };
 
     const onCellClicked = (row: number, col: number) => {
@@ -67,6 +79,7 @@ export const Sheets = () => {
                     </div>
                     <input className="outline-1 outline-slate-300 rounded-sm px-2 y-1" placeholder="=formulat(A1:C1)"
                         value={getFormular()} onChange={e => updateFormular(e.target.value)}
+                        onBlur={() => runSolver()} onKeyDown={e => e.key.toLowerCase() === "enter" && runSolver()}
                     />
                 </div>
                 <button
@@ -91,7 +104,7 @@ export const Sheets = () => {
                     </div>
 
                     {/* Data Rows */}
-                    {data.map((row, rIndex) => (
+                    {cells.map((row, rIndex) => (
                         <div key={rIndex} className="flex group"
                         >
                             <div className="w-12 bg-slate-50 border-r border-b border-slate-200 p-2 text-center text-xs text-slate-400 font-mono flex items-center justify-center group-hover:bg-blue-50 group-hover:text-blue-500">
