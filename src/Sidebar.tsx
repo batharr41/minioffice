@@ -9,11 +9,12 @@ export const Sidebar = () => {
 
     return (
         <div className="w-20 bg-slate-900 flex flex-col items-center py-6 text-white shrink-0 shadow-xl z-20 print:hidden">
-            <div className="mb-8 p-2 bg-blue-600 rounded-xl shadow-lg shadow-blue-500/30">
-                <Cpu size={28} />
+            <div className="mb-8 p-2 rounded-xl shadow-lg shadow-blue-500/20">
+                {/* <Cpu size={28} /> */}
+                <img src="/logo.png" className="w-[40px]" />
             </div>
             <nav className="flex-1 flex flex-col gap-4 w-full">
-                {navItems.map((item) => {
+                {navItems.slice(0, 4).map((item) => {
                     const isActive = item.id === page
                     return (
                         <Link
