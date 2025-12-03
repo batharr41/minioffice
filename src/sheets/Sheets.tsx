@@ -100,15 +100,16 @@ export const Sheets = () => {
                             {row.map((cell, cIndex) => {
 
                                 const hasForm = formulas[rIndex][cIndex]
+                                const isActive = rIndex == idx[0] && cIndex === idx[1]
 
-                                return <div onClick={() => onCellClicked(rIndex, cIndex)} >
+                                return <div onClick={() => onCellClicked(rIndex, cIndex)}
+                                    className={isActive ? `outline-1 outline-blue-500` : ""} >
                                     <input
                                         key={`${rIndex}-${cIndex}`}
                                         value={cell}
                                         onChange={(e) => handleChange(rIndex, cIndex, e.target.value)}
                                         className={` w-32 border-r border-b  p-2 text-sm text-slate-700 focus:outline-none focus:bg-blue-50 focus:border-blue-300 transition-colors 
                                             ${hasForm ? "border-emerald-600" : "border-slate-200"}`}
-
                                     />
                                 </div>
                             })}

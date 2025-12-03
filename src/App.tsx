@@ -4,6 +4,7 @@ import { Route, Switch } from 'wouter'
 import { Home } from './home/Home'
 import { Docs } from './docs/Docs'
 import { Sheets } from './sheets/Sheets'
+import { Pics } from './pics/Pics'
 
 function App() {
 
@@ -17,6 +18,7 @@ function App() {
             <Route path={"/"} component={Home} />
             <Route path={"/docs"} component={Docs} />
             <Route path={"/sheets"} component={Sheets} />
+            <Route path={"/pics"} component={Pics} />
           </Switch>
         </div>
       </main>
