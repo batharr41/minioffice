@@ -32,9 +32,11 @@ export const Sidebar = () => {
                     );
                 })}
             </nav>
-            <button className="p-3 text-slate-500 hover:text-white transition-colors">
-                <Settings size={24} />
-            </button>
+            <Link href="/settings" >
+                <button className="p-3 text-slate-500 hover:text-white transition-colors">
+                    <Settings size={24} />
+                </button>
+            </Link>
         </div>
     );
 };

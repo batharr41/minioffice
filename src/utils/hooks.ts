@@ -8,6 +8,7 @@ export const navItems = [
     { id: 'docs', icon: FileText, label: 'DocuWrite', href: "/docs", color: 'bg-blue-500' },
     { id: 'sheets', icon: Grid3X3, label: 'GridSheet', href: '/sheets', color: 'bg-emerald-500' },
     { id: 'pics', icon: ImageIcon, label: 'PixelStudio', href: '/pics', color: 'bg-purple-500' },
+    { id: 'settings', icon: ImageIcon, label: 'Settings', href: '/settings', color: 'bg-purple-500' },
 ];
 
 export type pageType = "home" | "docs" | "sheets" | "pics"
@@ -28,7 +29,7 @@ export const useRecentFiles = () => {
         newRecents.unshift(file)
         setRecents(newRecents)
     }
-    
+
     const clearAll = () => {
         setRecents([])
     }

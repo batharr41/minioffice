@@ -29,4 +29,4 @@ const formulas = Array(ROW_COUNT).fill(null).map(() => Array(COL_COUNT).fill('')
 
 export const sheetsDataAtom = atom({ cells, formulas })
 
-
+export const configAtom = atomWithStorage('config', { userName: "User", projectName: "Untitled" })

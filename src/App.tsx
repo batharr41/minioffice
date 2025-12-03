@@ -5,9 +5,9 @@ import { Home } from './home/Home'
 import { Docs } from './docs/Docs'
 import { Sheets } from './sheets/Sheets'
 import { Pics } from './pics/Pics'
+import { Settings } from './settings/Settings'
 
 function App() {
-
   return (
     <div className="flex h-screen w-full bg-slate-100 font-sans text-slate-900 overflow-hidden selection:bg-blue-200 selection:text-blue-900">
       <Sidebar />
@@ -19,6 +19,7 @@ function App() {
             <Route path={"/docs"} component={Docs} />
             <Route path={"/sheets"} component={Sheets} />
             <Route path={"/pics"} component={Pics} />
+            <Route path={"/settings"} component={Settings} />
           </Switch>
         </div>
       </main>

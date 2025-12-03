@@ -1,7 +1,10 @@
+import { useAtomValue } from 'jotai'
 import { useUrlData } from './utils/hooks'
+import { configAtom } from './utils/state'
 
 export function Header() {
     const { page, navItem } = useUrlData()
+    const config = useAtomValue(configAtom)
 
     return (
         <div className="h-12 bg-white border-b border-slate-200 flex items-center justify-between px-6 shrink-0 print:hidden z-10">
@@ -9,10 +12,10 @@ export function Header() {
                 <span className="font-semibold text-slate-700 capitalize">
                     {navItem?.label}
                 </span>
-                {page !== 'home' && (
+                {!["home", "settings"].includes(page) && (
                     <>
                         <span>/</span>
-                        <span className="text-slate-400">Untitled Project</span>
+                        <span className="text-slate-400">{config.projectName}</span>
                     </>
                 )}
             </div>

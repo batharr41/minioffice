@@ -1,8 +1,8 @@
 import { FileText, FolderOpen, Grid3X3, ImageIcon, MoreVertical } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { navItems, useRecentFiles } from "../utils/hooks";
-import { useSetAtom } from "jotai";
-import { docsDataAtom, imageDataAtom, sheetsDataAtom } from "../utils/state";
+import { useAtomValue, useSetAtom } from "jotai";
+import { configAtom, docsDataAtom, imageDataAtom, sheetsDataAtom } from "../utils/state";
 
 export const Home = () => {
     const { recents, clearAll } = useRecentFiles()
@@ -10,6 +10,7 @@ export const Home = () => {
     const setDocs = useSetAtom(docsDataAtom)
     const setSheets = useSetAtom(sheetsDataAtom)
     const [, setLoc] = useLocation()
+    const config = useAtomValue(configAtom)
 
     const apps = [
         { href: '/docs', title: 'DocuWrite', desc: 'Create documents & reports', icon: FileText, color: 'bg-blue-500' },
@@ -20,7 +21,7 @@ export const Home = () => {
     return (
         <div className="h-full overflow-auto p-8 md:p-12 max-w-6xl mx-auto w-full animate-fade-in">
             <header className="mb-12">
-                <h1 className="text-4xl font-bold text-slate-800 mb-2">Welcome back, Creator.</h1>
+                <h1 className="text-4xl font-bold text-slate-800 mb-2">Welcome back, {config.userName}.</h1>
                 <p className="text-slate-500">Select an application to start working.</p>
             </header>
 
