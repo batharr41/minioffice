@@ -8,7 +8,6 @@ const COL_COUNT = 6
 const cols = CHARACTERS
 
 export const Sheets = () => {
-    const [val, setVal] = useState('')
     const [idx, setCell] = useState([0, 0])
     const { solve } = useSolver()
 
@@ -29,6 +28,7 @@ export const Sheets = () => {
         forms[idx[0]] = [...forms[idx[0]]]
         forms[idx[0]][idx[1]] = val
         setFormulas(forms)
+        solve({ cells: data, setCells: setData, formulas: forms })
     }
 
 
@@ -66,7 +66,8 @@ export const Sheets = () => {
                         <h2 className="font-semibold text-slate-700">Untitled Sheet</h2>
                     </div>
                     <input className="outline-1 outline-slate-300 rounded-sm px-2 y-1" placeholder="=formulat(A1:C1)"
-                        value={getFormular()} onChange={e => updateFormular(e.target.value)} />
+                        value={getFormular()} onChange={e => updateFormular(e.target.value)}
+                    />
                 </div>
                 <button
                     onClick={exportCSV}
